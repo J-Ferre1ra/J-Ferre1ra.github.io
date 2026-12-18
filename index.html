@@ -111,6 +111,75 @@
 .carousel-heading{gap:16px;margin-bottom:16px}.carousel-controls{gap:7px}.carousel-control{height:37px;width:37px}.carousel-pause{width:auto;padding:0 11px}.carousel-track{gap:14px;align-items:start;transition:height .18s}.carousel-track .project-card{display:flex;flex-direction:column;min-height:0}.carousel-track .project-visual{margin:9px 9px 0;padding:0 7px 7px;align-self:stretch}.carousel-track .project-body{padding:17px 18px 20px;align-self:stretch;justify-content:flex-start}.carousel-track .project-body h3{font-size:25px}.carousel-track .project-desc{font-size:14px}.carousel-footer{gap:9px;flex-wrap:wrap;margin-top:12px}.carousel-position{gap:10px}.carousel-dots{gap:4px}.carousel-dot{width:14px}.carousel-dot[aria-current=true]{width:25px}.carousel-dot[aria-current=true]:after{width:21px}.carousel-count{font-size:11px}.carousel-footer .quiet-link{font-size:12px;white-space:normal;line-height:1.4}}
 @media(prefers-reduced-motion:reduce){.tools-marquee:not(.paused) .tools-track{animation:tools-glide 32s linear infinite!important}.tools-marquee.paused .tools-track{animation:none!important}}
 
+
+/* Contraste pontual: azul cobalto para ações, âmbar em pequenos acentos.
+   Fundos, textos corridos, cartões e marcas técnicas permanecem neutros. */
+:root{
+  --accent:#1557DC;
+  --accent-strong:#1146B8;
+  --accent-soft:#E9F0FF;
+  --action:#1557DC;
+  --action-hover:#1045BC;
+  --action-ink:#FFFFFF;
+  --spark:#C44F09;
+  --highlight:#16834B;
+  --contact-action:#79A5FF;
+  --contact-action-hover:#A1C0FF;
+  --contact-action-ink:#14233D;
+}
+:root[data-theme=dark]{
+  --accent:#80A9FF;
+  --accent-strong:#B4CDFF;
+  --accent-soft:#213959;
+  --action:#80A9FF;
+  --action-hover:#ABC6FF;
+  --action-ink:#112038;
+  --spark:#FF9B46;
+  --highlight:#4ED999;
+  --contact-action:#80A9FF;
+  --contact-action-hover:#ABC6FF;
+  --contact-action-ink:#112038;
+}
+.primary-btn,
+:root[data-theme=dark] .primary-btn{
+  color:var(--action-ink);
+  background:var(--action);
+  border-color:var(--action);
+}
+.primary-btn:hover,
+:root[data-theme=dark] .primary-btn:hover{
+  color:var(--action-ink);
+  background:var(--action-hover);
+  border-color:var(--action-hover);
+}
+.project-link.primary{
+  background:var(--action);
+  border-color:var(--action);
+  color:var(--action-ink);
+}
+.project-link.primary:hover{
+  background:var(--action-hover);
+  border-color:var(--action-hover);
+  color:var(--action-ink);
+}
+.contact-primary{
+  color:var(--contact-action-ink);
+  background:var(--contact-action);
+  border-color:var(--contact-action);
+}
+.contact-primary:hover{
+  background:var(--contact-action-hover);
+  border-color:var(--contact-action-hover);
+}
+.accent-dot{color:var(--spark)}
+.brand-mark span{color:#FF9B46}
+:root[data-theme=dark] .brand-mark span{color:#C44F09}
+.prototype-note .icon{color:var(--spark)}
+/* Pequenos toques de cor, sem preencher os cartões. */
+.step .icon{color:var(--accent)}
+.step:last-child .icon{color:var(--highlight)}
+.carousel-dot[aria-current=true]:after{background:var(--action)}
+
 </style>
 </head>
 <body>
