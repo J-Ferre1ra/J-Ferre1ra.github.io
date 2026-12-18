@@ -1,0 +1,9 @@
+ORDEM_CORRECAO,ORCADO,COD_SERVICO,TIPO,DESCRICAO,QTD,AREA,UTD
+DEMO-101,NAO,DEMO-INS,Conector,Instalação de conector,2,Área Norte,Unidade A
+DEMO-102,NAO,DEMO-SUB,Componente,Substituição de componente,1,Área Sul,Unidade B
+DEMO-103,NAO,DEMO-POD,Vegetação,Poda preventiva,3,Área Norte,Unidade A
+DEMO-104,NAO,DEMO-X99,Inspeção,Inspeção especial,1,Área Sul,Unidade B
+DEMO-105,NAO,,Conector,Descrição sem código,1,Área Norte,Unidade A
+DEMO-106,NAO,DEMO-INS,Conector,Montagem de conexão,4,Área Sul,Unidade B
+DEMO-107,NAO,DEMO-RET,Componente,Retirada de componente,1,Área Norte,Unidade A
+DEMO-108,SIM,DEMO-INS,Conector,Instalação de conector,1,Área Norte,Unidade A
