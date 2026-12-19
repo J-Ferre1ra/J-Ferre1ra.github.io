@@ -9,7 +9,7 @@ const states=['Pré-orçado','Revisão','Aprovado','Histórico'];const colors={'
 function toast(t){$('toast').textContent=t;$('toast').hidden=false;setTimeout(()=>$('toast').hidden=true,2800)}
 function persist(){try{localStorage.setItem('material-demo-v1',JSON.stringify(orders))}catch{}}
 function filtered(){const q=$('search').value.toLowerCase();return orders.filter(o=>(!$('status').value||o.status===$('status').value)&&(!$('unit').value||o.unit===$('unit').value)&&[o.id,o.category,o.description].join(' ').toLowerCase().includes(q))}
-function render(){const counts=Object.fromEntries(states.map(s=>[s,orders.filter(o=>o.status===s).length]));$('cards').innerHTML=[['','Total de registros',orders.length,'#568074'],...states.map(s=>[s,s,counts[s],colors[s]])].map(([s,t,n,c])=>`<button data-status="${s}" class="${$('status').value===s?'on':''}"><span class="dot" style="color:${c}"></span>${t}<b>${n}</b><i style="color:${c};width:${100*n/orders.length}%"></i></button>`).join('');
+function render(){const counts=Object.fromEntries(states.map(s=>[s,orders.filter(o=>o.status===s).length]));$('cards').innerHTML=[['Pré-orçado','Sugestões para conferir',counts['Pré-orçado'],colors['Pré-orçado']],['Revisão','Revisão manual',counts.Revisão,colors.Revisão],['Aprovado','Aprovadas',counts.Aprovado,colors.Aprovado]].map(([s,t,n,c])=>`<button data-status="${s}" class="${$('status').value===s?'on':''}"><span class="dot" style="color:${c}"></span>${t}<b>${n}</b><i style="color:${c};width:${100*n/orders.length}%"></i></button>`).join('');
  const rows=filtered();$('count').textContent=rows.length+' registros';$('rows').innerHTML=rows.map(o=>`<tr><td><strong>${o.id}</strong><small>${o.unit}</small></td><td><strong>${o.category}</strong><span class="clip">${o.description}</span></td><td>${o.qty}</td><td><span class="pill" style="color:${colors[o.status]};background:${colors[o.status]}15">${o.status}</span><small>${o.items.length} itens</small></td><td><span class="clip">${o.note?esc(o.note):o.id==='MAT-001'?'Parcelas repetidas consolidadas; conferir quantidade.':o.items.length?'Sugestão do catálogo fictício.':'Sem correspondência; analisar manualmente.'}</span></td><td><button data-id="${o.id}">${o.status==='Histórico'?'Ver':'Abrir'} →</button></td></tr>`).join('')||'<tr><td colspan="6" class="blank">Nenhuma ordem encontrada.</td></tr>'}
 $('status').innerHTML+=[...states].map(s=>`<option>${s}</option>`).join('');
 $('cards').onclick=e=>{const b=e.target.closest('button');if(b){$('status').value=b.dataset.status;render()}};
@@ -25,9 +25,17 @@ function edit(o){let items=structuredClone(o.items),lock=o.status==='Histórico'
  o.items=items;o.note=$('note').value.trim();o.status=approved?'Aprovado':'Revisão';persist();modal.close();render();toast(approved?'Ordem aprovada nesta demonstração.':'Rascunho salvo para revisão.')}
  $('draft').onclick=()=>save(false);$('approve').onclick=()=>save(true);
 }
-function tab(id){for(const [b,s] of [['ordTab','ord'],['catTab','cat'],['guideTab','guide']]){$(b).classList.toggle('selected',s===id);$(s).hidden=s!==id}}
-$('ordTab').onclick=()=>tab('ord');$('catTab').onclick=()=>tab('cat');$('guideTab').onclick=()=>tab('guide');
+const stages=[['setupTab','setup'],['ordTab','ord'],['exportTab','exportStage'],['catTab','cat'],['guideTab','guide']];
+let started=false;
+function exportSummary(){const approved=orders.filter(o=>o.status==='Aprovado');$('exportCount').textContent=approved.length+' '+(approved.length===1?'ordem aprovada':'ordens aprovadas');$('exportDesc').textContent=approved.length?approved.reduce((n,o)=>n+o.items.length,0)+' linhas de materiais prontas para baixar.':'Conclua a conferência primeiro.';$('export').disabled=!approved.length}
+function tab(id){
+ if(!started&&(id==='ord'||id==='exportStage'))id='setup';
+ for(const [b,s] of stages){$(b).classList.toggle('selected',s===id);$(s).hidden=s!==id;if(['setup','ord','exportStage'].includes(s))s===id?$(b).setAttribute('aria-current','step'):$(b).removeAttribute('aria-current')}
+ $('ordTab').disabled=$('exportTab').disabled=!started;document.querySelector('.flow-resources').open=false;if(id==='exportStage')exportSummary();window.scrollTo(0,0)
+}
+for(const [b,s] of stages)$(b).onclick=()=>tab(s);
+$('startDemo').onclick=()=>{started=true;render();tab('ord')};$('continueExport').onclick=()=>tab('exportStage');$('returnReview').onclick=()=>tab('ord');
 function showCat(){$('catalog').innerHTML=catalog.filter(x=>x.join(' ').toLowerCase().includes($('find').value.toLowerCase())).map(x=>'<tr>'+x.map(y=>'<td>'+esc(y)+'</td>').join('')+'</tr>').join('')}$('find').oninput=showCat;showCat();
 function exportRows(kind){const rows=kind==='triagem'?orders.map(o=>({Ordem:o.id,Unidade:o.unit,Categoria:o.category,Situação:o.status,Justificativa:o.note})):orders.filter(o=>kind==='aprovados'?o.status==='Aprovado':['Pré-orçado','Revisão'].includes(o.status)).flatMap(o=>o.items.map(x=>({Ordem:o.id,Código:catalog[x.i][0],Descrição:catalog[x.i][1],Quantidade:x.q,Unidade:catalog[x.i][2],Situação:o.status})));if(!rows.length)return toast('Nenhum registro para exportar.');const w=XLSX.utils.book_new();XLSX.utils.book_append_sheet(w,XLSX.utils.json_to_sheet(rows),'Dados fictícios');XLSX.writeFile(w,'materiais-demo-'+kind+'.xlsx');toast('Arquivo demonstrativo exportado.')}
 $('triage').onclick=()=>exportRows('triagem');$('preview').onclick=()=>exportRows('previa');$('export').onclick=()=>exportRows('aprovados');
-$('reset').onclick=()=>{orders=make();persist();$('clear').click();toast('Exemplo restaurado.')};render();
+$('reset').onclick=()=>{orders=make();persist();$('clear').click();started=false;tab('setup');toast('Exemplo restaurado.')};render();tab('setup');

@@ -99,3 +99,87 @@ dialog::backdrop{background:#13392f80}.cap,.foot{padding:16px 23px;background:#f
  .pad .row{align-items:stretch}
  .foot .actions{margin:0}
 }
+
+/* Guided workflow; secondary tools are available without crowding the main path. */
+header,.embedded header{position:relative;justify-content:center;gap:12px;padding:0 0 12px;min-height:48px;border:0}
+header .marca{margin-right:auto}
+header nav.flow-steps{display:flex;justify-content:center;gap:7px;border:0;background:transparent;padding:0;align-items:center;flex-wrap:nowrap}
+header nav.flow-steps button{display:flex;align-items:center;gap:9px;background:transparent;border:1px solid transparent;font-size:13px;font-weight:650;padding:9px 14px;min-height:42px;color:#61716a;white-space:nowrap}
+.flow-steps button span{display:grid;place-items:center;background:#e8eeeb;border-radius:50%;width:25px;height:25px;font-size:11px;flex-shrink:0}
+header nav.flow-steps button.selected{background:white;border-color:#c8d9d0;color:#075b41;box-shadow:0 2px 7px #173d2c0b}
+.flow-steps button.selected span{background:#087a53;color:white}
+header nav.flow-steps button:disabled{opacity:.55;cursor:not-allowed}
+.flow-resources{position:relative;margin-left:auto;color:#47675b;font-size:12px;font-weight:650}
+.embedded .flow-resources{position:absolute;right:0;top:7px}
+.flow-resources summary{cursor:pointer;list-style:none;padding:10px;border:1px solid #d8e2df;border-radius:7px;background:white;white-space:nowrap}
+.flow-resources summary::after{content:" ▾"}
+.flow-resources>div{position:absolute;z-index:5;right:0;min-width:190px;background:white;border:1px solid #d8e2df;border-radius:9px;box-shadow:0 8px 24px #15342c18;margin-top:7px;padding:7px;display:grid;gap:4px}
+.flow-resources button,.flow-resources #files,.embedded .flow-resources #files{background:white;color:#31574b;border:0;text-align:left;position:static;min-height:34px}
+.flow-resources button:hover,.flow-resources #files:hover{background:#e8f4ed;color:#075b41}
+#setup .intro,#exportStage .intro,#ordens .intro,#ord .intro{margin:25px auto 28px}
+.upload-panel,.export-panel{padding:24px;max-width:1000px;margin:0 auto}
+.panel-head{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+.panel-head h2{font-size:22px;margin-bottom:5px}
+.panel-head p{font-size:13px;max-width:650px;line-height:1.6}
+.secure{background:#e9f5ee;color:#087a53}
+.upload-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.upload-card{display:flex;flex-direction:column;gap:6px;border:1px solid #d7e2df;border-radius:10px;padding:15px 16px;background:#fbfdfc;min-width:0}
+.upload-card strong{font-size:15px;color:#244538}
+.upload-card>span{font-size:12px;color:#566b68;margin-bottom:4px;min-height:34px}
+.upload-card input[type=file]{font-size:12px;background:white;border:1px dashed #aac8ba;padding:9px;width:100%;max-width:100%;min-height:43px;cursor:pointer}
+.upload-card input[type=file]::file-selector-button{background:#e8f4ed;color:#075b41;border:0;padding:6px 9px;margin-right:8px;border-radius:5px;font-weight:650;cursor:pointer}
+.upload-card small{color:#61776e;margin-top:2px}
+.secondary-detail{margin:14px 0;color:#536c63;font-size:12px}
+.secondary-detail summary,.advanced-filters summary{cursor:pointer;font-weight:650;color:#416155;list-style-position:inside}
+.secondary-detail>label,.secondary-detail>p,.secondary-detail>.actions{display:block;margin-top:12px}
+.secondary-detail>.actions{display:flex}
+.panel-actions,.review-actions,.resume-row,.export-choice{display:flex;gap:16px;align-items:center;justify-content:space-between}
+.panel-actions{border-top:1px solid var(--line);padding:18px 0 15px;margin-top:17px}
+.panel-actions p,.export-choice p{font-size:12px;margin:4px 0 0}
+.panel-actions .primary,.export-choice .primary,.review-actions .primary{white-space:nowrap;min-height:43px;padding-inline:20px}
+.resume-row{border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:#566b68}
+.setup-error{color:#a12c21;font-weight:650;margin:10px 0}
+.setup-error:empty{display:none}
+.demo-input-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.demo-input-list>div{padding:17px;border:1px solid #d7e2df;border-radius:9px;background:#fbfdfc}
+.demo-input-list small{margin-top:5px}
+#cards{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1120px}
+#cards button{min-height:94px;padding:15px}
+#cards button b{font-size:28px}
+.review-actions{margin:15px 0;justify-content:flex-end}
+.review-actions span{font-size:12px;color:var(--muted);margin-right:auto}
+#otherStatus{margin:0 0 13px}
+#otherStatus #warn{margin:10px 0}
+.advanced-filters{margin:0 20px 14px;color:var(--muted);font-size:12px}
+.advanced-filters .filters{padding:10px 0 0}
+.advanced-filters label{display:flex;align-items:center;gap:5px}
+.export-choice{padding:20px 16px;background:#f4faf6;border:1px solid #cddfd3;border-radius:9px}
+.export-choice strong{font-size:16px}
+.export-note{font-size:12px;color:#8a4b13;background:#fff5e9;border-radius:8px;padding:12px;margin-top:12px}
+.export-note button{margin-left:5px}
+@media(max-width:850px){
+ .embedded header{flex-direction:column;gap:8px}
+ .embedded .flow-resources{position:relative;right:auto;top:auto;margin:0;align-self:center}
+ .flow-resources>div{right:50%;transform:translateX(50%)}
+ header nav.flow-steps{order:0;width:auto;align-self:center}
+ header nav.flow-steps button{padding:8px 10px;gap:6px;font-size:12px}
+ .upload-panel,.export-panel{padding:17px}
+}
+@media(max-width:540px){
+ header nav.flow-steps{width:100%;gap:4px;justify-content:stretch}
+ header nav.flow-steps button{flex:1;padding:8px 3px;gap:4px;justify-content:center;font-size:11px}
+ .flow-steps button span{width:21px;height:21px;font-size:10px}
+ .upload-grid,.demo-input-list{grid-template-columns:1fr}
+ .upload-card>span{min-height:0}
+ .panel-head,.panel-actions,.resume-row,.export-choice{flex-direction:column;align-items:stretch}
+ .panel-head .secure{align-self:flex-start}
+ .panel-actions .primary,.export-choice .primary{width:100%}
+ .review-actions{flex-wrap:wrap;justify-content:stretch;gap:7px}
+ .review-actions button{flex:1}
+ #cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #cards button:first-child{grid-column:auto;display:block}
+ #cards button{padding:10px 8px;font-size:10px;min-height:90px}
+ #cards button b,#cards button:first-child b{display:block;font-size:25px;margin-top:7px}
+ #cards .dot{width:6px;height:6px;margin-right:3px}
+ .advanced-filters{margin-inline:14px}
+}
